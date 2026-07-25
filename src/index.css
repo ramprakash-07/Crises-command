@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #051424;
+    color: #d4e4fa;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom JetBrains Mono Utility Classes */
+.font-mono-data {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Tactical Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #010f1f;
+}
+::-webkit-scrollbar-thumb {
+  background: #273647;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #424754;
+}
+
+/* Tactical Styling Classes */
+.tactical-border {
+  border: 1px solid #1e293b;
+}
+
+.tactical-glow-primary {
+  box-shadow: 0px 0px 14px rgba(77, 142, 255, 0.35);
+}
+
+.tactical-glow-error {
+  box-shadow: 0px 0px 14px rgba(239, 68, 68, 0.45);
+}
+
+.glow-red {
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+.glow-primary {
+  box-shadow: 0 0 12px rgba(173, 198, 255, 0.4);
+}
+
+/* Tactical Map Grid */
+.chart-grid, .map-grid {
+  background-image: linear-gradient(to right, rgba(66, 71, 84, 0.15) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(66, 71, 84, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Animations */
+@keyframes mapPing {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.animate-map-ping {
+  animation: mapPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pulseBorder {
+  0%, 100% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 0px 0px rgba(239, 68, 68, 0); }
+  50% { border-color: rgba(239, 68, 68, 1); box-shadow: 0 0 12px 2px rgba(239, 68, 68, 0.4); }
+}
+
+.animate-pulse-border {
+  animation: pulseBorder 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes warRoomPulse {
+  0% { box-shadow: inset 0 0 40px rgba(239, 68, 68, 0.25); }
+  100% { box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.55); }
+}
+
+.war-room-mode {
+  animation: warRoomPulse 3s ease-in-out infinite alternate;
+}
+
+/* Scanlines Effect for Boot Terminal */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.18) 50%,
+    rgba(0, 0, 0, 0.18)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Blinking Cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}

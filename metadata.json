@@ -1,0 +1,6 @@
+{
+  "name": "Crisis Command",
+  "description": "Tactical situational awareness and emergency response management system for real-time crisis command.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
